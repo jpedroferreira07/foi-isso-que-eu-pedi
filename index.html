@@ -5,135 +5,456 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Foi isso que eu pedi? | Jogo e validador de prompts offline</title>
   <meta name="description" content="Jogo de tabuleiro e validador de prompts offline para ensinar Engenharia de Prompt Ética em escolas sem internet. Projeto da equipe Os Metodicamente Ágeis.">
+  <meta property="og:title" content="Foi isso que eu pedi?">
+  <meta property="og:description" content="Jogo de tabuleiro e validador de prompts que funciona sem internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="apresentacao/02-tabuleiro-e-cartas.jpg">
+  <meta name="theme-color" content="#0d1b2e">
   <style>
     :root {
-      --fundo: #f4f7fb;
-      --texto: #14213d;
-      --suave: #4a5a75;
+      --bg: #f3f6fb;
+      --bg2: #e9eef7;
       --card: #ffffff;
-      --borda: #d6deeb;
-      --azul: #0f2742;
-      --destaque: #12808a;
-      --amarelo: #f2b705;
+      --txt: #12203a;
+      --soft: #51617c;
+      --line: #d5deec;
+      --navy: #0d1b2e;
+      --teal: #0e7c8a;
+      --teal-bright: #1fb5c4;
+      --facil: #2f9e5e;
+      --medio: #f2b705;
+      --dificil: #d94a4a;
+      --sombra: 0 10px 30px rgba(13, 27, 46, .10);
+      --raio: 16px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --fundo: #0b1626;
-        --texto: #e8eefb;
-        --suave: #a9b7d0;
-        --card: #13233b;
-        --borda: #26405f;
-        --azul: #07101d;
-        --destaque: #38c4cf;
+        --bg: #0a1424;
+        --bg2: #0e1b30;
+        --card: #13243e;
+        --txt: #e8eefb;
+        --soft: #a7b6d0;
+        --line: #26405f;
+        --teal: #35c0cf;
+        --sombra: 0 10px 30px rgba(0, 0, 0, .35);
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.6;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
     }
-    a { color: var(--destaque); }
-    header {
-      background: var(--azul);
+    a { color: var(--teal); }
+    img, video { max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--teal-bright); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- navegação ---------- */
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(13, 27, 46, .92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+    .nav .marca { color: #fff; font-weight: 800; text-decoration: none; letter-spacing: .01em; white-space: nowrap; }
+    .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow-x: auto; }
+    .nav li a { display: block; color: #c8d6ec; text-decoration: none; font-size: .92rem; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+    .nav li a:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+    /* ---------- hero ---------- */
+    .hero {
       color: #fff;
-      padding: 56px 16px 48px;
-      text-align: center;
-      border-bottom: 6px solid var(--amarelo);
+      background:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 34px 34px,
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 34px 34px,
+        radial-gradient(900px 420px at 85% 10%, rgba(31,181,196,.35), transparent 60%),
+        radial-gradient(700px 380px at 5% 100%, rgba(242,183,5,.18), transparent 60%),
+        var(--navy);
+      padding: 72px 0 84px;
+      position: relative;
+      overflow: hidden;
     }
-    header p.etiqueta { margin: 0 0 8px; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; color: #9ad8de; }
-    header h1 { margin: 0 0 12px; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.1; }
-    header p.sub { margin: 0 auto 28px; max-width: 40rem; color: #d3deef; font-size: 1.1rem; }
-    .botoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .botao {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 2px solid var(--amarelo);
+    .hero .wrap { display: grid; gap: 44px; grid-template-columns: 1.1fr .9fr; align-items: center; }
+    .etiqueta { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8fe3ec; border: 1px solid rgba(143,227,236,.4); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(2.4rem, 6.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.02em; }
+    .hero h1 em { font-style: normal; color: var(--medio); }
+    .hero p.lead { margin: 0 0 28px; font-size: 1.15rem; color: #cfdcf0; max-width: 34rem; }
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .botao { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease; }
+    .botao:hover { transform: translateY(-2px); }
+    .botao.principal { background: var(--medio); color: #10203a; box-shadow: 0 8px 22px rgba(242,183,5,.35); }
+    .botao.contorno { color: #fff; border-color: rgba(255,255,255,.45); }
+    .botao.contorno:hover { background: rgba(255,255,255,.1); }
+    .foto-hero { position: relative; }
+    .foto-hero img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 78%; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 24px 50px rgba(0,0,0,.45); transform: rotate(2.2deg); }
+    .foto-hero .peao { position: absolute; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+    .foto-hero .p1 { background: #3b82f6; left: -8px; top: 12%; }
+    .foto-hero .p2 { background: #f08a3c; right: -6px; top: 30%; }
+    .foto-hero .p3 { background: #8b6fd6; left: 8%; bottom: -10px; }
+    .foto-hero .p4 { background: #35c06f; right: 12%; bottom: -8px; }
+
+    /* ---------- números ---------- */
+    .numeros { margin-top: -38px; position: relative; z-index: 2; }
+    .numeros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); box-shadow: var(--sombra); }
+    .numeros li { padding: 18px 10px; text-align: center; border-right: 1px solid var(--line); }
+    .numeros li:last-child { border-right: 0; }
+    .numeros strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--teal); }
+    .numeros span { font-size: .85rem; color: var(--soft); }
+
+    /* ---------- seções ---------- */
+    section { padding: 64px 0 8px; }
+    .topo-secao { max-width: 44rem; margin-bottom: 28px; }
+    .sobretitulo { font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+    h2 { margin: 6px 0 10px; font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -.01em; }
+    .topo-secao p { margin: 0; color: var(--soft); font-size: 1.05rem; }
+
+    .passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); counter-reset: passo; }
+    .passos li { counter-increment: passo; background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: 20px 18px; box-shadow: var(--sombra); }
+    .passos li::before { content: counter(passo); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; margin-bottom: 12px; }
+    .passos strong { display: block; margin-bottom: 4px; }
+    .passos span { color: var(--soft); font-size: .95rem; }
+
+    .niveis { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+    .nivel { border-radius: var(--raio); padding: 18px 20px; color: #fff; box-shadow: var(--sombra); }
+    .nivel b { font-size: 1.15rem; display: block; }
+    .nivel small { opacity: .92; }
+    .nivel .tempo { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+    .nivel.facil { background: var(--facil); }
+    .nivel.medio { background: var(--medio); color: #10203a; }
+    .nivel.dificil { background: var(--dificil); }
+
+    .cidade { margin-top: 22px; display: grid; grid-template-columns: 12fr 13fr 15fr; gap: 6px; }
+    .bairro { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .bairro:nth-child(1) { border-top: 5px solid var(--facil); }
+    .bairro:nth-child(2) { border-top: 5px solid var(--medio); }
+    .bairro:nth-child(3) { border-top: 5px solid var(--dificil); }
+    .bairro b { display: block; }
+    .bairro span { color: var(--soft); font-size: .9rem; }
+
+    /* ---------- validador ---------- */
+    .validador .wrap { display: grid; gap: 36px; grid-template-columns: 1fr 1fr; align-items: center; }
+    .validador ul.lista { margin: 18px 0 24px; padding-left: 20px; color: var(--soft); }
+    .validador ul.lista li { margin-bottom: 6px; }
+    .tela { background: var(--navy); border-radius: 18px; padding: 26px; color: #fff; box-shadow: var(--sombra); border: 1px solid rgba(255,255,255,.1); }
+    .tela .nota { font-size: 3.4rem; font-weight: 800; color: #8fe3ec; line-height: 1; }
+    .tela .nota small { font-size: 1rem; font-weight: 700; color: #ff8fb8; margin-left: 10px; letter-spacing: .1em; }
+    .barra { position: relative; height: 14px; background: rgba(255,255,255,.14); border-radius: 999px; margin: 18px 0 8px; }
+    .barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 10%; background: #ff8fb8; border-radius: 999px; }
+    .barra b { position: absolute; left: 70%; top: -6px; bottom: -6px; width: 3px; background: #fff; }
+    .barra-leg { display: flex; justify-content: space-between; font-size: .8rem; color: #a9bad6; position: relative; }
+    .barra-leg span:nth-child(2) { position: absolute; left: 70%; transform: translateX(-50%); color: #fff; }
+    .descontos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .descontos span { background: #ff8fb8; color: #3a0b20; font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 8px; }
+    .tela p { margin: 18px 0 0; font-size: .92rem; color: #cfdcf0; }
+
+    /* ---------- vídeo e mídia ---------- */
+    .moldura { background: #000; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); border: 1px solid var(--line); }
+    .moldura video { display: block; width: 100%; max-height: 72vh; }
+
+    .arquivos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .arquivo { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: 16px; text-decoration: none; color: var(--txt); box-shadow: var(--sombra); transition: transform .15s ease, border-color .15s ease; }
+    .arquivo:hover { transform: translateY(-3px); border-color: var(--teal); }
+    .arquivo .tipo { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: .78rem; color: #fff; background: var(--teal); }
+    .arquivo .tipo.png { background: #8b6fd6; }
+    .arquivo strong { display: block; line-height: 1.3; }
+    .arquivo small { color: var(--soft); }
+
+    /* ---------- como trabalhamos ---------- */
+    .trabalho { background: var(--bg2); margin-top: 64px; padding: 64px 0 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trabalho .wrap > * + * { margin-top: 36px; }
+    .ferramentas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .ferr { background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; }
+    .ferr h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .ferr p { margin: 0 0 18px; color: var(--soft); flex: 1; }
+    .ferr .botao { align-self: flex-start; background: var(--navy); color: #fff; border-color: var(--navy); padding: 11px 18px; }
+    @media (prefers-color-scheme: dark) { .ferr .botao { background: var(--teal); border-color: var(--teal); color: #07101d; } }
+    .nota-acesso { font-size: .88rem; color: var(--soft); }
+
+    .sub { font-size: 1.15rem; margin: 0 0 14px; }
+    .kanban { display: grid; gap: 10px; grid-template-columns: repeat(5, 1fr); }
+    .coluna { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-height: 150px; }
+    .coluna h4 { margin: 0 0 4px; font-size: .95rem; }
+    .coluna .wip { font-size: .78rem; font-weight: 700; color: var(--soft); margin-bottom: 10px; display: block; }
+    .coluna .cartao { height: 14px; border-radius: 6px; background: var(--line); margin-bottom: 7px; }
+    .coluna .cartao.c1 { width: 90%; background: #9ad8de; }
+    .coluna .cartao.c2 { width: 70%; background: #f6dd86; }
+    .coluna .cartao.c3 { width: 80%; background: #f4a3a3; }
+    .coluna.pronto { border-color: var(--facil); }
+    .coluna.pronto .cartao { background: #a5dcbb; }
+
+    .linha-sprints { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(5, 1fr); }
+    .linha-sprints li { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--teal); border-radius: 12px; padding: 14px; }
+    .linha-sprints b { display: block; }
+    .linha-sprints small { display: block; color: var(--soft); margin-bottom: 6px; }
+    .linha-sprints span { font-size: .9rem; }
+
+    .cerimonias { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cerimonias span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .92rem; }
+    .dod { margin-top: 14px; color: var(--soft); max-width: 46rem; }
+
+    /* ---------- apresentação ---------- */
+    .fotos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 16px; }
+    .fotos img { width: 100%; height: 230px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--sombra); }
+
+    /* ---------- equipe e rodapé ---------- */
+    .equipe { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+    .pessoa { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
+    .pessoa .avatar { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.2rem; background: var(--teal); }
+    .pessoa small { color: var(--soft); }
+    footer { margin-top: 64px; background: var(--navy); color: #b9c8e2; padding: 36px 0; text-align: center; font-size: .95rem; }
+    footer a { color: #8fe3ec; }
+
+    /* ---------- celular ---------- */
+    @media (max-width: 860px) {
+      .hero .wrap, .validador .wrap { grid-template-columns: 1fr; }
+      .foto-hero { max-width: 30rem; margin: 0 auto; }
+      .numeros ul { grid-template-columns: repeat(3, 1fr); }
+      .numeros li:nth-child(3) { border-right: 0; }
+      .numeros li:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+      .niveis { grid-template-columns: 1fr; }
+      .cidade { grid-template-columns: 1fr; }
+      .kanban { grid-template-columns: repeat(2, 1fr); }
+      .linha-sprints { grid-template-columns: 1fr 1fr; }
+      .nav .marca { display: none; }
     }
-    .botao.principal { background: var(--amarelo); color: #14213d; }
-    .botao.secundario { color: #fff; }
-    .botao:focus-visible, a:focus-visible, video:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
-    main { max-width: 60rem; margin: 0 auto; padding: 8px 16px 56px; }
-    section { margin-top: 44px; }
-    h2 { margin: 0 0 8px; font-size: 1.5rem; }
-    section > p { margin: 0 0 16px; color: var(--suave); }
-    video { width: 100%; max-height: 70vh; border-radius: 12px; background: #000; border: 1px solid var(--borda); }
-    .grade { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .card a { font-weight: 700; }
-    .card span { display: block; color: var(--suave); font-size: .92rem; margin-top: 4px; }
-    .fotos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 16px; }
-    .fotos img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--borda); }
-    footer { text-align: center; color: var(--suave); padding: 24px 16px 40px; border-top: 1px solid var(--borda); font-size: .95rem; }
   </style>
 </head>
 <body>
-  <header>
-    <p class="etiqueta">Cidade-Prompt · Ano 2050</p>
-    <h1>Foi isso que eu pedi?</h1>
-    <p class="sub">Um jogo de tabuleiro e um validador de prompts que funciona sem internet, para ensinar Engenharia de Prompt Ética em escolas com conexão ruim.</p>
-    <div class="botoes">
-      <a class="botao principal" href="validador/">Abrir o validador de prompts</a>
-      <a class="botao secundario" href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi">Ver o projeto no GitHub</a>
+  <nav class="nav" aria-label="Seções da página">
+    <div class="wrap">
+      <a class="marca" href="#topo">Foi isso que eu pedi?</a>
+      <ul>
+        <li><a href="#jogo">O jogo</a></li>
+        <li><a href="#validador">Validador</a></li>
+        <li><a href="#video">Vídeo</a></li>
+        <li><a href="#imprimir">Imprimir</a></li>
+        <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
+        <li><a href="#apresentacao">Apresentação</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="topo">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Cidade-Prompt · Ano 2050</span>
+        <h1>Foi isso <em>que eu pedi?</em></h1>
+        <p class="lead">Um jogo de tabuleiro e um validador de prompts que funciona sem internet, para ensinar Engenharia de Prompt Ética em escolas com conexão ruim.</p>
+        <div class="botoes">
+          <a class="botao principal" href="validador/">Abrir o validador</a>
+          <a class="botao contorno" href="#como-trabalhamos">Como o grupo trabalhou</a>
+          <a class="botao contorno" href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi">GitHub</a>
+        </div>
+      </div>
+      <div class="foto-hero">
+        <img src="apresentacao/02-tabuleiro-e-cartas.jpg" alt="O tabuleiro Foi isso que eu pedi? com as cartas de problema, as cartas de superpoder, dados e peões">
+        <span class="peao p1" aria-hidden="true"></span><span class="peao p2" aria-hidden="true"></span>
+        <span class="peao p3" aria-hidden="true"></span><span class="peao p4" aria-hidden="true"></span>
+      </div>
     </div>
   </header>
 
+  <div class="numeros">
+    <div class="wrap">
+      <ul>
+        <li><strong>40</strong><span>casas</span></li>
+        <li><strong>3</strong><span>bairros</span></li>
+        <li><strong>3</strong><span>níveis</span></li>
+        <li><strong>4</strong><span>robôs</span></li>
+        <li><strong>5</strong><span>sprints</span></li>
+      </ul>
+    </div>
+  </div>
+
   <main>
-    <section id="validador">
-      <h2>Validador de prompts offline</h2>
-      <p>Simula a avaliação de uma IA: compara o prompt com o gabarito do desafio, calcula a nota e avisa sobre dados sensíveis, vieses e boas práticas de LGPD. Depois de aberto, não faz nenhuma chamada à internet. Para usar em sala sem conexão, abra esta página uma vez e salve o arquivo, ou baixe o <a href="validador/index.html" download="validador-foi-isso-que-eu-pedi.html">validador em um único arquivo HTML</a>.</p>
-    </section>
-
-    <section id="video">
-      <h2>Vídeo do Manual do Professor</h2>
-      <p>Apresentação do manual: regras e passo a passo da aula.</p>
-      <video controls preload="metadata" playsinline aria-label="Vídeo do Manual do Professor">
-        <source src="video-de-apresentacao/Manual_do_Professor_video.mp4" type="video/mp4">
-        Seu navegador não toca este vídeo. <a href="video-de-apresentacao/Manual_do_Professor_video.mp4">Baixe o arquivo</a>.
-      </video>
-    </section>
-
     <section id="jogo">
-      <h2>Jogo físico para imprimir</h2>
-      <p>Tudo o que é preciso para montar o jogo sem internet.</p>
-      <div class="grade">
-        <div class="card"><a href="jogo-fisico/Tabuleiro_A3_v2.pdf">Tabuleiro A3</a><span>Cidade-Prompt, casas 1 a 40</span></div>
-        <div class="card"><a href="jogo-fisico/Cartas_de_Problema_v3.pdf">Cartas de problema</a><span>Níveis fácil, médio e difícil</span></div>
-        <div class="card"><a href="jogo-fisico/Cartas_de_Superpoder_v3.pdf">Cartas de superpoder</a><span>Para virar a partida</span></div>
-        <div class="card"><a href="jogo-fisico/04_Versos.pdf">Versos das cartas</a><span>Para imprimir frente e verso</span></div>
-        <div class="card"><a href="jogo-fisico/Pecas_Robos.png">Os 4 robôs</a><span>Peças dos jogadores</span></div>
-        <div class="card"><a href="jogo-fisico/06_Ficha_Avaliador.pdf">Ficha do avaliador</a><span>Pesos por nível</span></div>
-        <div class="card"><a href="manual-do-professor/Manual_do_Professor_v2.pdf">Manual do Professor</a><span>Regras e roteiro da aula (PDF)</span></div>
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">O jogo</span>
+          <h2>Atravesse a cidade falando com a IA</h2>
+          <p>Cada jogador é um dos 4 robôs. A cada casa, é preciso escrever um prompt claro, com contexto certo, dentro do tempo. Nota 70 ou mais passa; menos, erra.</p>
+        </div>
+        <ol class="passos">
+          <li><strong>Role 2 dados</strong><span>Ande o robô a soma, de 2 a 12 casas.</span></li>
+          <li><strong>Compre a carta</strong><span>Do nível da casa. Leia o problema.</span></li>
+          <li><strong>Jogue superpoderes</strong><span>Antes do cronômetro, cartas de superpoder podem ser usadas.</span></li>
+          <li><strong>Escreva o prompt</strong><span>No app, dentro do tempo da casa.</span></li>
+          <li><strong>Veja a nota</strong><span>70 ou mais passa. Menos, erra.</span></li>
+        </ol>
+        <div class="niveis">
+          <div class="nivel facil"><b>Fácil</b><small>Tempo para escrever o prompt</small><div class="tempo">60 s</div></div>
+          <div class="nivel medio"><b>Médio</b><small>Tempo para escrever o prompt</small><div class="tempo">120 s</div></div>
+          <div class="nivel dificil"><b>Difícil</b><small>Tempo para escrever o prompt</small><div class="tempo">180 s</div></div>
+        </div>
+        <div class="cidade">
+          <div class="bairro"><b>Bairro Aprendiz</b><span>Casas 1 a 12 · 2 desafios</span></div>
+          <div class="bairro"><b>Distrito Engenheiro</b><span>Casas 13 a 25 · 8 desafios</span></div>
+          <div class="bairro"><b>Centro Mestre</b><span>Casas 26 a 40 · desafio final na 40</span></div>
+        </div>
       </div>
     </section>
 
+    <section id="validador" class="validador">
+      <div class="wrap">
+        <div>
+          <span class="sobretitulo">Aplicação offline</span>
+          <h2>Um validador que simula uma IA, sem internet</h2>
+          <p style="color:var(--soft);margin:0">Compara o prompt com o gabarito do desafio e dá a nota. Depois de aberto, não faz nenhuma chamada à internet.</p>
+          <ul class="lista">
+            <li>Nota de 0 a 100, com resultado na hora</li>
+            <li>Avisa sobre dados sensíveis, como CPF</li>
+            <li>Aponta vieses e má prática de LGPD</li>
+            <li>Funciona num único arquivo HTML</li>
+          </ul>
+          <div class="botoes">
+            <a class="botao principal" href="validador/">Abrir o validador</a>
+            <a class="botao contorno" style="color:var(--teal);border-color:var(--teal)" href="validador/index.html" download="validador-foi-isso-que-eu-pedi.html">Baixar o arquivo</a>
+          </div>
+        </div>
+        <div class="tela" role="img" aria-label="Exemplo de resultado: nota 10, erra. A linha de corte é 70. Descontos de 30 pontos por viés, dado sensível e LGPD.">
+          <div class="nota">10<small>ERRA</small></div>
+          <div class="barra" aria-hidden="true"><i></i><b></b></div>
+          <div class="barra-leg" aria-hidden="true"><span>0</span><span>70 passa</span><span>100</span></div>
+          <div class="descontos" aria-hidden="true"><span>−30 Viés</span><span>−30 Dado sensível</span><span>−30 LGPD</span></div>
+          <p>A ética faz parte da nota: viés, dado sensível e má prática de LGPD tiram 30 pontos cada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">Vídeo</span>
+          <h2>O Manual do Professor em vídeo</h2>
+          <p>As regras e o passo a passo da aula, para o professor conduzir o jogo sem treinamento prévio.</p>
+        </div>
+        <div class="moldura">
+          <video controls preload="metadata" playsinline aria-label="Vídeo do Manual do Professor">
+            <source src="video-de-apresentacao/Manual_do_Professor_video.mp4" type="video/mp4">
+            Seu navegador não toca este vídeo. <a href="video-de-apresentacao/Manual_do_Professor_video.mp4">Baixe o arquivo</a>.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="imprimir">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">Para imprimir</span>
+          <h2>Monte o jogo sem internet</h2>
+          <p>Tudo o que é preciso para jogar com a turma.</p>
+        </div>
+        <div class="arquivos">
+          <a class="arquivo" href="jogo-fisico/Tabuleiro_A3_v2.pdf"><span class="tipo">PDF</span><span><strong>Tabuleiro A3</strong><small>Cidade-Prompt, casas 1 a 40</small></span></a>
+          <a class="arquivo" href="jogo-fisico/Cartas_de_Problema_v3.pdf"><span class="tipo">PDF</span><span><strong>Cartas de problema</strong><small>Fácil, médio e difícil</small></span></a>
+          <a class="arquivo" href="jogo-fisico/Cartas_de_Superpoder_v3.pdf"><span class="tipo">PDF</span><span><strong>Cartas de superpoder</strong><small>Para virar a partida</small></span></a>
+          <a class="arquivo" href="jogo-fisico/04_Versos.pdf"><span class="tipo">PDF</span><span><strong>Versos das cartas</strong><small>Para imprimir frente e verso</small></span></a>
+          <a class="arquivo" href="jogo-fisico/Pecas_Robos.png"><span class="tipo png">PNG</span><span><strong>Os 4 robôs</strong><small>Peças dos jogadores</small></span></a>
+          <a class="arquivo" href="jogo-fisico/06_Ficha_Avaliador.pdf"><span class="tipo">PDF</span><span><strong>Ficha do avaliador</strong><small>Pesos por nível</small></span></a>
+          <a class="arquivo" href="manual-do-professor/Manual_do_Professor_v2.pdf"><span class="tipo">PDF</span><span><strong>Manual do Professor</strong><small>Regras e roteiro da aula</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="trabalho" id="como-trabalhamos">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">Como trabalhamos</span>
+          <h2>Um projeto de faculdade, feito em ScrumBan</h2>
+          <p>Na disciplina Métodos Ágeis de Desenvolvimento de Software (Ibmec), o desafio era resolver um problema real trabalhando como um time ágil. Quadro Kanban, limites de trabalho em progresso e cerimônias do Scrum, em 5 sprints, de 29/09 a 17/11/2026.</p>
+        </div>
+
+        <div class="ferramentas">
+          <div class="ferr">
+            <h3>Quadro no Notion</h3>
+            <p>O Kanban do grupo: as colunas do ScrumBan, as tarefas de cada pessoa em cada sprint e os registros de planejamento, weeklies, revisão e retrospectiva.</p>
+            <a class="botao" href="https://app.notion.com/p/f4d5924836a1823495ed0193eaf7791a?v=7c05924836a182deafe308af18dc36bd" target="_blank" rel="noopener">Abrir o quadro</a>
+          </div>
+          <div class="ferr">
+            <h3>Roadmap no Miro</h3>
+            <p>Os papéis da equipe, a visão do produto e o roadmap, que organiza temas, épicos e histórias de usuário ao longo das sprints.</p>
+            <a class="botao" href="https://miro.com/app/board/uXjVHhx0X6A=/" target="_blank" rel="noopener">Abrir o board</a>
+          </div>
+        </div>
+        <p class="nota-acesso">O Notion e o Miro são do grupo e podem pedir login para abrir. O resumo de tudo está nos <a href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi/tree/main/docs">documentos do repositório</a>.</p>
+
+        <div>
+          <h3 class="sub">O quadro Kanban e os limites de WIP</h3>
+          <div class="kanban">
+            <div class="coluna"><h4>Backlog</h4><span class="wip">sem limite</span><div class="cartao c1"></div><div class="cartao c2"></div><div class="cartao c3"></div></div>
+            <div class="coluna"><h4>A Fazer</h4><span class="wip">máx. 8 cartões</span><div class="cartao c2"></div><div class="cartao c1"></div></div>
+            <div class="coluna"><h4>Fazendo</h4><span class="wip">máx. 4 (1 por pessoa)</span><div class="cartao c3"></div></div>
+            <div class="coluna"><h4>Feedback</h4><span class="wip">máx. 3 (revisão por outra pessoa)</span><div class="cartao c1"></div></div>
+            <div class="coluna pronto"><h4>Pronto</h4><span class="wip">sem limite</span><div class="cartao c1"></div><div class="cartao c1"></div><div class="cartao c2"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub">As 5 sprints</h3>
+          <ol class="linha-sprints">
+            <li><b>Sprint 1</b><small>29/09 a 06/10</small><span>Papéis, visão do produto, roadmap e quadro</span></li>
+            <li><b>Sprint 2</b><small>06/10 a 20/10</small><span>Estrutura do prompt, mecânicas de Björk e protótipo de papel</span></li>
+            <li><b>Sprint 3</b><small>20/10 a 27/10</small><span>Cartas impressas, ética, Manual do Professor e 1ª versão do validador</span></li>
+            <li><b>Sprint 4</b><small>27/10 a 03/11</small><span>MVP do jogo, nota, alertas de dados sensíveis e vieses</span></li>
+            <li><b>Sprint 5</b><small>03/11 a 10/11</small><span>Jogo finalizado, manual final e validador 100% offline</span></li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 class="sub">As cerimônias</h3>
+          <div class="cerimonias">
+            <span>Planejamento da sprint</span><span>Weekly</span><span>Revisão com o cliente</span><span>Retrospectiva: manter, parar, começar</span><span>Definição de Pronto</span>
+          </div>
+          <p class="dod">Um item só estava pronto se foi executado, revisado por outra pessoa da equipe, documentado no quadro e atendia aos critérios de aceite da sprint.</p>
+        </div>
+      </div>
+    </div>
+
     <section id="apresentacao">
-      <h2>Apresentação final</h2>
-      <p>Registros do dia em que a equipe apresentou o jogo ao professor e à banca.</p>
-      <video controls preload="metadata" playsinline aria-label="Vídeo da apresentação final">
-        <source src="apresentacao/registro-da-apresentacao.mp4" type="video/mp4">
-        <a href="apresentacao/registro-da-apresentacao.mp4">Baixe o vídeo</a>.
-      </video>
-      <div class="fotos">
-        <img src="apresentacao/01-tutorial-do-app-na-tela.jpg" alt="Tutorial do app projetado na tela: rolar, comprar, cartas e escrever" loading="lazy">
-        <img src="apresentacao/02-tabuleiro-e-cartas.jpg" alt="Tabuleiro com cartas, dados e peões" loading="lazy">
-        <img src="apresentacao/03-tabuleiro-e-carta-de-problema.jpg" alt="Tabuleiro e uma carta de problema" loading="lazy">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">17/11/2026</span>
+          <h2>A apresentação final</h2>
+          <p>O dia em que a equipe apresentou o jogo e o validador ao professor e à banca.</p>
+        </div>
+        <div class="moldura">
+          <video controls preload="metadata" playsinline aria-label="Vídeo da apresentação final">
+            <source src="apresentacao/registro-da-apresentacao.mp4" type="video/mp4">
+            <a href="apresentacao/registro-da-apresentacao.mp4">Baixe o vídeo</a>.
+          </video>
+        </div>
+        <div class="fotos">
+          <img src="apresentacao/01-tutorial-do-app-na-tela.jpg" alt="Tutorial do app projetado na tela: rolar, comprar, cartas e escrever" loading="lazy">
+          <img src="apresentacao/02-tabuleiro-e-cartas.jpg" alt="Tabuleiro com cartas, dados e peões" loading="lazy">
+          <img src="apresentacao/03-tabuleiro-e-carta-de-problema.jpg" alt="Tabuleiro e uma carta de problema" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">Equipe</span>
+          <h2>Os Metodicamente Ágeis</h2>
+        </div>
+        <div class="equipe">
+          <div class="pessoa"><div class="avatar" aria-hidden="true">G</div><strong>Giovanni</strong><br><small>Product Owner</small></div>
+          <div class="pessoa"><div class="avatar" aria-hidden="true">B</div><strong>Bernardo N.</strong><br><small>Scrum Master</small></div>
+          <div class="pessoa"><div class="avatar" aria-hidden="true">A</div><strong>Alexia</strong><br><small>Desenvolvedora</small></div>
+          <div class="pessoa"><div class="avatar" aria-hidden="true">V</div><strong>Vitor</strong><br><small>Desenvolvedor</small></div>
+          <div class="pessoa"><div class="avatar" aria-hidden="true">B</div><strong>Bernardo V.</strong><br><small>Desenvolvedor</small></div>
+          <div class="pessoa"><div class="avatar" aria-hidden="true">J</div><strong>João Pedro</strong><br><small>Desenvolvedor</small></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Projeto da disciplina Métodos Ágeis de Desenvolvimento de Software (Ibmec), feito com ScrumBan pela equipe <strong>Os Metodicamente Ágeis</strong>.
+    <div class="wrap">
+      Projeto da disciplina Métodos Ágeis de Desenvolvimento de Software (Ibmec).<br>
+      Código, documentos e processo completos no <a href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi">GitHub</a>.
+    </div>
   </footer>
 </body>
 </html>
