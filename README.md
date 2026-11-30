@@ -66,12 +66,7 @@ Também há um [vídeo do dia](https://jpedroferreira07.github.io/foi-isso-que-e
 | [docs/sprints.md](docs/sprints.md) | As 5 sprints: objetivo, histórias, weeklies, revisão e retrospectiva |
 | [docs/roadmap-e-visao-do-produto.csv](docs/roadmap-e-visao-do-produto.csv) | Exportação do board do Miro |
 
-Como o grupo trabalhou, ao vivo:
-
-- **Quadro Kanban (Notion):** [abrir o quadro](https://app.notion.com/p/f4d5924836a1823495ed0193eaf7791a?v=7c05924836a182deafe308af18dc36bd). Tem as colunas do ScrumBan, as 5 sprints, as tarefas de cada pessoa e os registros de planejamento, weeklies, revisão e retrospectiva.
-- **Roadmap e visão do produto (Miro):** [abrir o board](https://miro.com/app/board/uXjVHhx0X6A=/). Tem os papéis, a visão do produto e o roadmap com temas, épicos e histórias.
-
-Os dois são do grupo e podem pedir login do Notion e do Miro para abrir.
+O quadro Kanban foi mantido no Notion (colunas do ScrumBan, 5 sprints, tarefas e registros das cerimônias) e o roadmap e a visão do produto no Miro. Os dois são de uso do grupo e do professor. O resumo de tudo está nos documentos acima.
 
 ## Equipe: Os Metodicamente Ágeis
 

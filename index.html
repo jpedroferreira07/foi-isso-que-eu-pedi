@@ -166,7 +166,7 @@
     .ferramentas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
     .ferr { background: var(--card); border: 1px solid var(--line); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; }
     .ferr h3 { margin: 0 0 8px; font-size: 1.25rem; }
-    .ferr p { margin: 0 0 18px; color: var(--soft); flex: 1; }
+    .ferr p { margin: 0; color: var(--soft); flex: 1; }
     .ferr .botao { align-self: flex-start; background: var(--navy); color: #fff; border-color: var(--navy); padding: 11px 18px; }
     @media (prefers-color-scheme: dark) { .ferr .botao { background: var(--teal); border-color: var(--teal); color: #07101d; } }
     .nota-acesso { font-size: .88rem; color: var(--soft); }
@@ -369,15 +369,13 @@
           <div class="ferr">
             <h3>Quadro no Notion</h3>
             <p>O Kanban do grupo: as colunas do ScrumBan, as tarefas de cada pessoa em cada sprint e os registros de planejamento, weeklies, revisão e retrospectiva.</p>
-            <a class="botao" href="https://app.notion.com/p/f4d5924836a1823495ed0193eaf7791a?v=7c05924836a182deafe308af18dc36bd" target="_blank" rel="noopener">Abrir o quadro</a>
           </div>
           <div class="ferr">
             <h3>Roadmap no Miro</h3>
             <p>Os papéis da equipe, a visão do produto e o roadmap, que organiza temas, épicos e histórias de usuário ao longo das sprints.</p>
-            <a class="botao" href="https://miro.com/app/board/uXjVHhx0X6A=/" target="_blank" rel="noopener">Abrir o board</a>
           </div>
         </div>
-        <p class="nota-acesso">O Notion e o Miro são do grupo e podem pedir login para abrir. O resumo de tudo está nos <a href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi/tree/main/docs">documentos do repositório</a>.</p>
+        <p class="nota-acesso">O quadro e o board são de uso do grupo e do professor. O resumo de tudo está nos <a href="https://github.com/jpedroferreira07/foi-isso-que-eu-pedi/tree/main/docs">documentos do repositório</a>.</p>
 
         <div>
           <h3 class="sub">O quadro Kanban e os limites de WIP</h3>

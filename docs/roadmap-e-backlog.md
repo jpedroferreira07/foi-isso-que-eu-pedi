@@ -1,6 +1,6 @@
 # Roadmap e backlog do produto
 
-O roadmap foi montado no [Miro](https://miro.com/app/board/uXjVHhx0X6A=/) (pode pedir login) e organiza o trabalho em **temas → épicos → histórias de usuário**, no formato "Como [persona], eu quero [ação], para que [benefício]". A exportação completa está em [roadmap-e-visao-do-produto.csv](roadmap-e-visao-do-produto.csv).
+O roadmap foi montado no Miro (acesso do grupo e do professor) e organiza o trabalho em **temas → épicos → histórias de usuário**, no formato "Como [persona], eu quero [ação], para que [benefício]". A exportação completa está em [roadmap-e-visao-do-produto.csv](roadmap-e-visao-do-produto.csv).
 
 A coluna **Sprint** indica em que sprint a história entrou no Sprint Backlog e foi entregue. Algumas voltaram em mais de uma sprint porque ficaram pendentes.
 
