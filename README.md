@@ -59,7 +59,7 @@ Também há um [vídeo do dia](https://jpedroferreira07.github.io/foi-isso-que-e
 
 ## Próximos passos
 
-O professor e a banca gostaram muito do projeto e sugeriram dois caminhos para ele continuar:
+Estes são os próximos passos que vamos seguir com o projeto:
 
 1. **Produzir um artigo científico** sobre o jogo e o validador, a partir do que foi construído e testado.
 2. **Apresentar o jogo nas escolas**, levando o Cidade-Prompt para estudantes e professores, que é o público para quem ele foi pensado.
