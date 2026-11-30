@@ -18,7 +18,7 @@
 
 ## Quadro Kanban
 
-O quadro foi mantido no Notion (acesso restrito ao grupo), com as colunas:
+O quadro foi mantido no [Notion](https://app.notion.com/p/f4d5924836a1823495ed0193eaf7791a?v=7c05924836a182deafe308af18dc36bd) (pode pedir login), com as colunas:
 
 **Backlog → A Fazer → Fazendo → Feedback → Pronto** (uma coluna "Sprint Done" por sprint, para guardar o histórico de cada ciclo).
 

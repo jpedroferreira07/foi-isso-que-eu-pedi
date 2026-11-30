@@ -124,7 +124,7 @@ Resumo do que o Notion registrou em cada sprint: objetivo, histórias, weeklies,
 
 **Retrospectiva:** nada a ser melhorado.
 
-**Incremento:** foto da Sprint 4 e validador v2.
+**Incremento:** validador v2.
 
 ---
 
