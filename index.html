@@ -197,6 +197,13 @@
     .fotos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 16px; }
     .fotos img { width: 100%; height: 230px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--sombra); }
 
+    /* ---------- próximos passos ---------- */
+    .proximos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .proximo { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--medio); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); }
+    .proximo .num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; margin-bottom: 12px; }
+    .proximo h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .proximo p { margin: 0; color: var(--soft); }
+
     /* ---------- equipe e rodapé ---------- */
     .equipe { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
     .pessoa { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-align: center; }
@@ -231,6 +238,7 @@
         <li><a href="#imprimir">Imprimir</a></li>
         <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
         <li><a href="#apresentacao">Apresentação</a></li>
+        <li><a href="#proximos-passos">Próximos passos</a></li>
       </ul>
     </div>
   </nav>
@@ -426,6 +434,28 @@
           <img src="apresentacao/01-tutorial-do-app-na-tela.jpg" alt="Tutorial do app projetado na tela: rolar, comprar, cartas e escrever" loading="lazy">
           <img src="apresentacao/02-tabuleiro-e-cartas.jpg" alt="Tabuleiro com cartas, dados e peões" loading="lazy">
           <img src="apresentacao/03-tabuleiro-e-carta-de-problema.jpg" alt="Tabuleiro e uma carta de problema" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="proximos-passos">
+      <div class="wrap">
+        <div class="topo-secao">
+          <span class="sobretitulo">Próximos passos</span>
+          <h2>E agora?</h2>
+          <p>O professor e a banca gostaram muito do projeto e sugeriram dois caminhos para ele continuar.</p>
+        </div>
+        <div class="proximos">
+          <div class="proximo">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Produzir um artigo científico</h3>
+            <p>Escrever sobre o jogo e o validador, a partir do que foi construído e testado ao longo das sprints.</p>
+          </div>
+          <div class="proximo">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Apresentar o jogo nas escolas</h3>
+            <p>Levar o Cidade-Prompt para estudantes e professores, o público para quem ele foi pensado.</p>
+          </div>
         </div>
       </div>
     </section>

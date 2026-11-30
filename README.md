@@ -57,6 +57,13 @@ Em **17/11/2026** a equipe apresentou o jogo e o validador ao **professor e à b
 
 Também há um [vídeo do dia](https://jpedroferreira07.github.io/foi-isso-que-eu-pedi/#apresentacao) no site, e o arquivo em [apresentacao/registro-da-apresentacao.mp4](apresentacao/registro-da-apresentacao.mp4).
 
+## Próximos passos
+
+O professor e a banca gostaram muito do projeto e sugeriram dois caminhos para ele continuar:
+
+1. **Produzir um artigo científico** sobre o jogo e o validador, a partir do que foi construído e testado.
+2. **Apresentar o jogo nas escolas**, levando o Cidade-Prompt para estudantes e professores, que é o público para quem ele foi pensado.
+
 ## O processo (ScrumBan)
 
 | Documento | Conteúdo |
