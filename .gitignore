@@ -1,0 +1,5 @@
+# segredos e arquivos que não vão para o Git
+.env*
+*.pem
+*.key
+*.map
