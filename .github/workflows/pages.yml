@@ -29,6 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Para a publicação se achar segredo, script solto ou página sem a política de segurança.
+      - name: Conferir segurança
+        run: node scripts/seguranca.mjs
       # Copia SÓ o que o site usa (sem a pasta docs, o material de referência e os arquivos de configuração).
       - name: Montar a pasta do site
         run: |
